@@ -1,3 +1,10 @@
+head {font-family: Arial;
+      min-height: 100vh;
+      margin: 0;
+      background-color: 002171;
+      text-color: white;
+      text-align: center;}
+
 body {font-family: Arial;
      min-height: 100vh;
      margin: 0;
