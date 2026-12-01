@@ -1,21 +1,22 @@
 body {font-family: Arial;
      min-height: 100vh;
      margin: 0;
-     background: linear-gradient(to bottom, #002171 0%, #87CEEB 100%);}
+     background: #BFDFFF;}
 
 header {background-color: #002171;
         color: #FFFFFF;
-        text-align: center;
+        box-sizing: border-box;
         padding: .5em;
         width: 100%;}
 
 nav {background-color: #B22222;
-     color: white;
+     color: #FFFFFF;
      text-align: center;
      padding: .5em;
-    font-size: 1.2em;
-    font-weight: bold;
-    width: 100%;}
+     font-size: 1.2em;
+     font-weight: bold;
+     box-sizing: border-box;
+     width: 100%;}
 
 nav a {color: white;
        text-decoration: none;
