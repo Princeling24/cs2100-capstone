@@ -10,14 +10,16 @@ body {font-family: Arial;
 header {background-color: #002171;
         color: #FFFFFF;
         text-align: center;
-        padding: .5em;}
+        padding: .5em;
+        width: 100%;}
 
 nav {background-color: #B22222;
      color: white;
      text-align: center;
      padding: .5em;
     font-size: 1.2em;
-    font-weight: bold;}
+    font-weight: bold;
+    width: 100%;}
 
 nav a {color: white;
        text-decoration: none;
