@@ -13,8 +13,11 @@ async function fetchShows(query) {
 }
 
 function processShows(result) {
+    const superheroGenres = [ "Action", "Adventure", "Science-Fiction", "Fantasy"];
+    //TVMaze doesn't have a "Superhero" genre. The above genres are the closest they have to proper superhero content
+    
   return result.filter(item =>
-    item.show.genres.includes("Action") || item.show.genres.includes("Science-Fiction") || item.show.genres.includes("Fantasy"))
+    item.show.genres.some(genre => superheroGenres.includes(genre)))
     .map(item => ({
         name: item.show.name,
         rating: item.show.rating.average,
