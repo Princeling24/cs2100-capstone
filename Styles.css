@@ -3,7 +3,6 @@ body {font-family: Arial;
      flex-direction: column;
      align-items: center;
      text-align: center;
-     margin: 0;
      background: linear-gradient(to bottom, #002171 0%, #87CEEB 100%);}
 
 header {background-color: #002171;
