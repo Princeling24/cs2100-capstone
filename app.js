@@ -22,7 +22,6 @@ function processShows(result) {
         image: item.show.image ? item.show.image.medium : "placeholder.jpg",
         status: item.show.status,
         type: item.show.type,
-        network: item.show.network ? item.show.network.name : ""
   }));
 }
 
