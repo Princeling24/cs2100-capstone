@@ -1,7 +1,8 @@
 body {font-family: Arial;
-     min-height: 100vh;
-     margin: 0;
-     background: #E6F3FF;}
+      text-align: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #E6F3FF;}
 
 header {background-color: #002171;
         color: #FFFFFF;
