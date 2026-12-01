@@ -24,7 +24,9 @@ nav a {color: white;
 
 nav a:hover {color: #FFD700;}
 
-main {padding: 20px;}
+main {padding: 20px;
+     width: 100%;
+     max-width: 1000px;}
 
 #search {margin-bottom: 10px;}
         
