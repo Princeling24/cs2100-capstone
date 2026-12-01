@@ -107,6 +107,9 @@ function applyFilters() {
     else if (selectStatus === "Completed") {
       statusMatch = show.status === "Ended";
   }
+    else if (selectStatus === "Coming Soon") {
+      statusMatch = show.status === "To Be Determined";
+  }
 
     let typeMatch = true;
     if (selectType === "Animated") {
