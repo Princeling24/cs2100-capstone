@@ -96,7 +96,10 @@ function applyFilters() {
       
     const genreMatch = selectGenre === "All" || show.genres.includes(selectGenre);
 
-    const ratingMatch = (show.rating || 0) >= minRating;
+    let ratingMatch = true;
+    if (document.getElementById("rating").value !== "") {
+        ratingMatch = show.rating !== null && show.rating !== undefined && show.rating >= minRating;
+    }
 
     let statusMatch = true;
     if (selectStatus === "On-going") {
