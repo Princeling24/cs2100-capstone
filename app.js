@@ -84,22 +84,20 @@ async function searchShows(query) {
 }
 
 function applyFilters() {
-  const selectGenre = document.getElementById("genre").value;
-  const selectStatus = document.getElementById("status").value;
-  const selectType = document.getElementById("type").value;
-
-  const minRating = Number(document.getElementById("rating").value || 0);
+    
+    const selectGenre = document.getElementById("genre").value;
+    const selectStatus = document.getElementById("status").value;
+    const selectType = document.getElementById("type").value;
+    
+    const searchText = document.getElementById("search").value.trim().toLowerCase();
+    const rawRating = document.getElementById("rating").value.trim();
+    const minRating = rawRating === "" ? 0 : Number(rawRating);
 
   const filteredShows = allShows.filter(show => {
-    const searchText = document.getElementById("search").value.toLowerCase();
     const nameMatch = show.name.toLowerCase().includes(searchText);
-      
     const genreMatch = selectGenre === "All" || show.genres.includes(selectGenre);
 
-    let ratingMatch = true;
-    if (document.getElementById("rating").value !== "") {
-        ratingMatch = show.rating !== null && show.rating !== undefined && show.rating >= minRating;
-    }
+    const ratingMatch = minRating === 0 || (typeof show.rating == "number" && !Number.isNaN(show.rating) && show.rating >= minRating);
 
     let statusMatch = true;
     if (selectStatus === "On-going") {
