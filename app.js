@@ -84,7 +84,6 @@ async function searchShows(query) {
 }
 
 function applyFilters() {
-    
     const selectGenre = document.getElementById("genre").value;
     const selectStatus = document.getElementById("status").value;
     const selectType = document.getElementById("type").value;
@@ -93,30 +92,30 @@ function applyFilters() {
     const rawRating = document.getElementById("rating").value.trim();
     const minRating = rawRating === "" ? 0 : Number(rawRating);
 
-  const filteredShows = allShows.filter(show => {
-    const nameMatch = show.name.toLowerCase().includes(searchText);
-    const genreMatch = selectGenre === "All" || show.genres.includes(selectGenre);
+    const filteredShows = allShows.filter(show => {
+        const nameMatch = show.name.toLowerCase().includes(searchText);
+        const genreMatch = selectGenre === "All" || show.genres.includes(selectGenre);
 
-    const ratingMatch = minRating === 0 || (typeof show.rating == "number" && !Number.isNaN(show.rating) && show.rating >= minRating);
+        const ratingMatch = minRating === 0 || (typeof show.rating == "number" && !Number.isNaN(show.rating) && show.rating >= minRating);
 
-    let statusMatch = true;
-    if (selectStatus === "On-going") {
-        statusMatch = show.status === "Running"; 
-    }
-    else if (selectStatus === "Completed") {
-      statusMatch = show.status === "Ended";
-  }
-    else if (selectStatus === "Coming Soon") {
-      statusMatch = show.status === "To Be Determined";
-  }
+        let statusMatch = true;
+        if (selectStatus === "On-going") {
+            statusMatch = show.status === "Running"; 
+        }
+        else if (selectStatus === "Completed") {
+          statusMatch = show.status === "Ended";
+        }
+        else if (selectStatus === "Coming Soon") {
+          statusMatch = show.status === "To Be Determined";
+        }
 
-    let typeMatch = true;
-    if (selectType === "Animated") {
-        typeMatch = show.genres.includes("Animation");
-    }
-    else if (selectType === "Live Action") {
-        typeMatch = !show.genres.includes("Animation");
-    }
+        let typeMatch = true;
+        if (selectType === "Animated") {
+            typeMatch = show.type === "Animation" || show.genres.includes("Animation");
+        }
+        else if (selectType === "Live Action") {
+            typeMatch = show.type !== "Animation" || !show.genres.includes("Animation");
+        }
 
     return nameMatch && genreMatch && ratingMatch && statusMatch && typeMatch;
   });
