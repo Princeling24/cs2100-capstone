@@ -96,7 +96,7 @@ function applyFilters() {
         const nameMatch = show.name.toLowerCase().includes(searchText);
         const genreMatch = selectGenre === "All" || show.genres.includes(selectGenre);
 
-        const ratingMatch = minRating === 0 || (typeof show.rating == "number" && !Number.isNaN(show.rating) && show.rating >= minRating);
+        const ratingMatch = minRating === 0 || (typeof show.rating === "number" && !Number.isNaN(show.rating) && show.rating >= minRating);
 
         let statusMatch = true;
         if (selectStatus === "On-going") {
@@ -106,7 +106,7 @@ function applyFilters() {
           statusMatch = show.status === "Ended";
         }
         else if (selectStatus === "Coming Soon") {
-          statusMatch = show.status === "To Be Determined";
+          statusMatch = show.status === "To Be Determined" || show.status === "In Development";
         }
 
         let typeMatch = true;
@@ -114,7 +114,7 @@ function applyFilters() {
             typeMatch = show.type === "Animation" || show.genres.includes("Animation");
         }
         else if (selectType === "Live Action") {
-            typeMatch = show.type !== "Animation" || !show.genres.includes("Animation");
+            typeMatch = show.type !== "Animation" && !show.genres.includes("Animation");
         }
 
     return nameMatch && genreMatch && ratingMatch && statusMatch && typeMatch;
