@@ -13,7 +13,7 @@ header {background-color: #002171;
         padding: .5em;
         width: 100%;}
 
-header:hover {color: #FFD700;}
+header a:hover {color: #FFD700;}
 
 nav {background-color: #B22222;
      color: #FFFFFF;
