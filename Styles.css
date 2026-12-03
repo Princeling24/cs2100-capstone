@@ -13,6 +13,8 @@ header {background-color: #002171;
         padding: .5em;
         width: 100%;}
 
+header:hover {color: #FFD700;}
+
 nav {background-color: #B22222;
      color: #FFFFFF;
      text-align: center;
@@ -21,12 +23,6 @@ nav {background-color: #B22222;
      font-weight: bold;
      box-sizing: border-box;
      width: 100%;}
-
-nav a {color: white;
-       text-decoration: none;
-       margin: 15px;}
-
-nav a:hover {color: #FFD700;}
 
 main {padding: 20px;
      width: 100%;
