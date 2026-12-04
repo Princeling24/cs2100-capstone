@@ -13,19 +13,21 @@ async function fetchShows(query) {
 }
 
 function processShows(result) {
-    const superheroGenres = [ "Action", "Adventure", "Science-Fiction", "Fantasy", "Drama", "Comedy"];
-    //TVMaze doesn't have a "Superhero" genre. The above genres are the closest they have to proper superhero content
+    const superheroGenres = ["Action", "Adventure", "Science-Fiction", "Fantasy", "Drama", "Comedy"];
     
-  return result.filter(item =>
-    item.show.genres.some(genre => superheroGenres.includes(genre)))
-    .map(item => ({
+  return result.filter(item => item.show.genres.some(genre => superheroGenres.includes(genre))).map(item => {
+      const tempDiv = document.createElement("div");
+      tempDiv.innterHTML = item.show.summary || "No description available";
+      const cleanSummary = tempDiv.textContent || tempDiv.innerText || "No description available";
+      
         name: item.show.name,
         rating: item.show.rating.average,
         genres: item.show.genres,
         image: item.show.image ? item.show.image.medium : "placeholder.jpg",
         status: item.show.status,
         type: item.show.type,
-  }));
+        summary: cleanSummary
+  });
 }
 
 let allShows = [];
@@ -47,6 +49,9 @@ function renderShows(shows) {
     card.dataset.rating = show.rating || 0;
     card.dataset.genre = show.genres.join(",");
 
+    const leftCol = document.createElement("div");
+    leftCol.classList.add("card-left");
+
     const title = document.createElement("h4");
       title.textContent = show.name;
 
@@ -60,10 +65,25 @@ function renderShows(shows) {
       image.src = show.image;
       image.alt = `${show.name} poster`;
 
-    card.appendChild(title);
-    card.appendChild(rating);
-    card.appendChild(genres);
-    card.appendChild(image);
+    leftCol.appendChild(title);
+    leftCol.appendChild(rating);
+    leftCol.appendChild(genres);
+    leftCol.appendChild(image);
+
+    const rightCol = document.createElement("div");
+    rightCol.classList.add("card-right");
+
+    const summaryHeader = document.createElement("h5");
+    summaryHeader.textContent = "Description";
+
+    const summary = document.createElement("p");
+    summary.textContent = show.summary;
+
+    rightCol.appendChild(summaryHeader);
+    rightCol.appendChild(summary);
+
+    card.appendChild(leftCol);
+    card.appendChild(rightCol);
 
     fragment.appendChild(card);
   });
