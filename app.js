@@ -19,7 +19,8 @@ function processShows(result) {
       const tempDiv = document.createElement("div");
       tempDiv.innterHTML = item.show.summary || "No description available";
       const cleanSummary = tempDiv.textContent || tempDiv.innerText || "No description available";
-      
+
+      return {
         name: item.show.name,
         rating: item.show.rating.average,
         genres: item.show.genres,
@@ -27,6 +28,7 @@ function processShows(result) {
         status: item.show.status,
         type: item.show.type,
         summary: cleanSummary
+      };
   });
 }
 
