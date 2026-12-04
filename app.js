@@ -17,7 +17,7 @@ function processShows(result) {
     
   return result.filter(item => item.show.genres.some(genre => superheroGenres.includes(genre))).map(item => {
       const tempDiv = document.createElement("div");
-      tempDiv.innterHTML = item.show.summary || "No description available";
+      tempDiv.innerHTML = item.show.summary || "No description available";
       const cleanSummary = tempDiv.textContent || tempDiv.innerText || "No description available";
 
       return {
